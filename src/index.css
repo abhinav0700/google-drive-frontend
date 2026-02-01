@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Drive-Inspired Design System
+   Clean, minimal, professional aesthetic */
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 0 0% 100%;
+    --foreground: 220 9% 20%;
+    
+    /* Cards & surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 9% 20%;
+    
+    /* Popover surfaces */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 9% 20%;
+    
+    /* Primary - Google Blue */
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Light gray surface */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 20%;
+    
+    /* Muted - Subtle backgrounds */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    /* Accent - Soft blue highlight */
+    --accent: 217 91% 96%;
+    --accent-foreground: 217 91% 50%;
+    
+    /* Destructive - Error red */
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Success - Green */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Borders & inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 50%;
+    
+    --radius: 0.5rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 9% 46%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 91% 96%;
+    --sidebar-accent-foreground: 217 91% 50%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 50%;
+    
+    /* Custom design tokens */
+    --hover-bg: 220 14% 97%;
+    --file-icon-folder: 48 96% 53%;
+    --file-icon-doc: 217 91% 50%;
+    --file-icon-image: 142 76% 36%;
+    --file-icon-video: 4 90% 58%;
+    --file-icon-audio: 280 65% 60%;
+    --file-icon-default: 220 9% 46%;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 9% 20% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 9% 20% / 0.1), 0 2px 4px -2px hsl(220 9% 20% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(220 9% 20% / 0.1), 0 4px 6px -4px hsl(220 9% 20% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(220 9% 20% / 0.1), 0 8px 10px -6px hsl(220 9% 20% / 0.1);
+  }
+
+  .dark {
+    --background: 220 13% 10%;
+    --foreground: 220 14% 96%;
+    
+    --card: 220 13% 12%;
+    --card-foreground: 220 14% 96%;
+    
+    --popover: 220 13% 12%;
+    --popover-foreground: 220 14% 96%;
+    
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 13% 10%;
+    
+    --secondary: 220 13% 18%;
+    --secondary-foreground: 220 14% 96%;
+    
+    --muted: 220 13% 18%;
+    --muted-foreground: 220 9% 60%;
+    
+    --accent: 217 91% 20%;
+    --accent-foreground: 217 91% 70%;
+    
+    --destructive: 4 90% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 76% 42%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 13% 10%;
+    
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 217 91% 60%;
+    
+    --sidebar-background: 220 13% 10%;
+    --sidebar-foreground: 220 9% 60%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 220 13% 10%;
+    --sidebar-accent: 217 91% 20%;
+    --sidebar-accent-foreground: 217 91% 70%;
+    --sidebar-border: 220 13% 20%;
+    --sidebar-ring: 217 91% 60%;
+    
+    --hover-bg: 220 13% 15%;
+    
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.3), 0 8px 10px -6px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    @apply font-medium tracking-tight;
+  }
+}
+
+@layer components {
+  .drive-shadow-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .drive-shadow-md {
+    box-shadow: var(--shadow-md);
+  }
+  
+  .drive-shadow-lg {
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .drive-shadow-xl {
+    box-shadow: var(--shadow-xl);
+  }
+  
+  .drive-card {
+    @apply bg-card rounded-lg border border-border transition-all duration-200;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .drive-card:hover {
+    box-shadow: var(--shadow-md);
+    @apply border-primary/20;
+  }
+  
+  .file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
